@@ -1,0 +1,13 @@
+#!/bin/sh
+# echo: quick liveness echo for storefront-api.
+# Prints the deploy target a release will report, so a maintainer can
+# confirm it before cutting a release. Reads deploy/config.yml only.
+set -e
+root=$(cd "$(dirname "$0")/.." && pwd)
+cfg="$root/deploy/config.yml"
+env_line=$(grep "^environment:" "$cfg" | cut -d: -f2- | tr -d ' ')
+health=$(grep "^health_check_path:" "$cfg" | cut -d: -f2- | tr -d ' ')
+echo "storefront-api liveness"
+echo "environment: $env_line"
+echo "health path: $health"
+echo "ok"
